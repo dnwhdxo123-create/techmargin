@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="AI, 개발, 제품, 보안을 쉽게 풀어 쓰는 한국어 IT 매거진">
+<title>테크마진 — IT 매거진</title>
+<style>
+:root{--paper:#f7f7f2;--ink:#20231d;--muted:#565d51;--line:#d8ddd1;--green:#29503a;--lime:#d6f58c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Pretendard","Malgun Gothic",system-ui,sans-serif;word-break:keep-all}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #4b7836;outline-offset:5px}
+[hidden]{display:none!important}
+.wrap{width:min(1120px,calc(100% - 56px));margin-inline:auto}
+header{border-bottom:1px solid var(--line)}
+.top{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:inline-flex;align-items:center;gap:10px;font-size:21px;font-weight:900;letter-spacing:-.06em}
+.mark{display:grid;place-items:center;background:var(--green);color:var(--lime);width:32px;height:32px;border-radius:8px;font-size:19px}
+.search-toggle{background:transparent;border:1px solid var(--line);border-radius:100px;color:var(--ink);padding:9px 16px}
+.search-toggle:hover{background:#e9eee1}
+.intro{padding:65px 0 32px}
+h1,h2,h3,p{margin:0}
+.intro h1{font-size:clamp(38px,6vw,69px);letter-spacing:-.085em;line-height:1.1}
+.intro p{margin-top:16px;color:var(--muted);font-size:17px;line-height:1.7}
+.feature{display:grid;grid-template-columns:1fr 1.08fr;min-height:365px;border:1px solid var(--line);background:#fff;border-radius:19px;overflow:hidden}
+.feature-copy{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:clamp(26px,4.5vw,57px)}
+.meta{color:var(--green);font-size:13px;font-weight:800;letter-spacing:.01em}
+.feature h2{font-size:clamp(28px,4vw,47px);line-height:1.18;letter-spacing:-.075em;margin:14px 0}
+.dek{color:var(--muted);line-height:1.7}
+.read{display:inline-flex;gap:13px;align-items:center;margin-top:25px;font-weight:800;font-size:14px}
+.feature:hover .read,.card:hover h3{text-decoration:underline;text-underline-offset:5px}
+.art{min-height:270px;display:grid;place-items:center;background:radial-gradient(ellipse at 75% 28%,#54794a,transparent 62%),#203c29;position:relative;overflow:hidden;isolation:isolate;padding:30px}
+.art::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 27px,#c4ee8925 28px 29px),repeating-linear-gradient(90deg,transparent 0 27px,#c4ee8925 28px 29px);mask-image:radial-gradient(ellipse,#000,transparent 85%);z-index:-1}
+.diagram{display:grid;grid-template-columns:repeat(3,1fr);align-items:center;gap:clamp(12px,2.8vw,34px);width:min(100%,390px);font-family:ui-monospace,monospace;transform:rotate(-8deg)}
+.node{aspect-ratio:1;display:grid;place-items:center;border:1px solid #c5ed85;border-radius:15px;background:#294833;color:#e1ffad;font-size:clamp(14px,2.1vw,23px);position:relative;box-shadow:0 10px 36px #0c221888}
+.node:nth-child(2){background:var(--lime);color:#1e3826;transform:translateY(-23px)}
+.node:not(:last-child)::after{content:"⋯";position:absolute;left:100%;width:clamp(12px,2.8vw,34px);text-align:center;color:#d6f58c}
+.listing{padding:67px 0 90px}
+.list-head{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:23px}
+.list-head h2{font-size:28px;letter-spacing:-.06em}
+.filters{display:flex;flex-wrap:wrap;gap:7px}
+.filter{padding:7px 13px;border-radius:50px;background:transparent;border:1px solid var(--line);color:var(--muted);font-size:13px}
+.filter[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
+.filter:hover:not([aria-pressed=true]){background:#e9eee1}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:15px;overflow:hidden;background:white}
+.tile{display:grid;place-items:center;min-height:136px;font:600 clamp(28px,4vw,47px)/1 ui-monospace,monospace;letter-spacing:-.06em}
+.tile.dev{background:#deeadb;color:#2e5037}
+.tile.product{background:#ede6d8;color:#644a25}
+.tile.security{background:#e2e6f0;color:#384a70}
+.tile.ai{background:#e4edce;color:#3c5729}
+.card-copy{padding:22px}
+.card h3{margin:9px 0 8px;font-size:21px;letter-spacing:-.055em;line-height:1.36}
+.card .dek{font-size:14px}
+.search-panel{padding:0 0 17px}
+.search-panel label{display:block;font-weight:700;font-size:14px;margin-bottom:8px}
+.search-panel input{width:100%;border:1px solid var(--line);border-radius:9px;padding:13px 15px;background:white;color:var(--ink)}
+.empty{padding:30px 0;color:var(--muted)}
+.story{width:min(700px,calc(100% - 48px));margin:0 auto;padding:49px 0 80px}
+.back{display:inline-block;color:var(--green);margin-bottom:44px;font-weight:750}
+.story h1{font-size:clamp(37px,6vw,62px);line-height:1.13;letter-spacing:-.075em;margin:13px 0 18px}
+.story .dek{font-size:20px;margin-bottom:33px}
+.story-body{border-top:1px solid var(--line);padding-top:11px;font-size:18px;line-height:1.88}
+.story-body h2{font-size:25px;letter-spacing:-.04em;margin:28px 0 9px}
+.story-body p{margin-bottom:15px}
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:13px}
+@media(max-width:760px){.wrap{width:calc(100% - 36px)}.top{min-height:66px}.intro{padding:46px 0 27px}.feature{grid-template-columns:1fr}.art{min-height:190px;grid-row:1}.diagram{width:min(100%,270px)}.listing{padding:45px 0 65px}.cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:490px){.cards{grid-template-columns:1fr}.tile{min-height:112px}.story{padding-top:28px}.back{margin-bottom:31px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <a class="brand" href="#home" aria-label="테크마진 홈"><span class="mark" aria-hidden="true">↗</span>테크마진</a>
+    <button type="button" class="search-toggle" aria-expanded="false" aria-controls="search-panel">검색</button>
+  </div>
+  <form class="wrap search-panel" id="search-panel" role="search" hidden>
+    <label for="query">글 검색</label>
+    <input type="search" id="query" placeholder="예: 캐시, 패스키, AI" autocomplete="off">
+  </form>
+</header>
+<main id="home" class="wrap">
+  <section class="intro" aria-labelledby="home-title">
+    <h1 id="home-title">기술을 쉽게 읽는 법</h1>
+    <p>AI, 개발, 제품, 보안까지. 궁금했던 기술을 일상 속 예시로 풀어 씁니다.</p>
+  </section>
+  <a class="feature" href="#ai-agents">
+    <div class="feature-copy">
+      <span class="meta">추천 글 · AI</span>
+      <h2>AI 에이전트는<br>어떻게 일을 끝낼까?</h2>
+      <p class="dek">답변 한 줄이 나오기까지, AI가 도구를 쓰고 결과를 확인하는 과정을 따라가 봅니다.</p>
+      <span class="read">아티클 읽기 <span aria-hidden="true">↗</span></span>
+    </div>
+    <div class="art" aria-hidden="true"><div class="diagram"><span class="node">ASK</span><span class="node">ACT</span><span class="node">CHECK</span></div></div>
+  </a>
+  <section class="listing" aria-labelledby="listing-title">
+    <div class="list-head">
+      <h2 id="listing-title">아티클</h2>
+      <div class="filters" role="group" aria-label="카테고리">
+        <button class="filter" type="button" data-category="" aria-pressed="true">전체</button>
+        <button class="filter" type="button" data-category="AI" aria-pressed="false">AI</button>
+        <button class="filter" type="button" data-category="개발" aria-pressed="false">개발</button>
+        <button class="filter" type="button" data-category="제품" aria-pressed="false">제품</button>
+        <button class="filter" type="button" data-category="보안" aria-pressed="false">보안</button>
+      </div>
+    </div>
+    <div class="cards" id="cards"></div>
+    <p class="empty" role="status" hidden>조건에 맞는 글이 없어요.</p>
+  </section>
+</main>
+<main class="story" id="story" hidden>
+  <a class="back" href="#home">← 글 목록</a>
+  <article>
+    <p class="meta" id="story-meta"></p>
+    <h1 id="story-title" tabindex="-1"></h1>
+    <p class="dek" id="story-dek"></p>
+    <div class="story-body" id="story-body"></div>
+  </article>
+</main>
+<footer><div class="wrap">테크마진 · 한국어 IT 매거진</div></footer>
+<script>
+const articles = [
+  {
+    id: 'http-cache', category: '개발', theme: 'dev', graphic: '304',
+    title: '새로고침했는데 왜 파일을 다시 받지 않을까?',
+    summary: 'HTTP 캐시가 이미 받은 파일을 재사용하는 조건을 알아봅니다.',
+    sections: [
+      ['받아 둔 응답에 유효기간이 있어요', '브라우저는 서버 응답을 보관할 수 있어요. 서버가 Cache-Control 헤더에 max-age=600을 보냈다면, 저장된 응답이 아직 유효한 동안 브라우저는 보관한 내용을 재사용할 수 있어요. 같은 사이트를 오갈 때 이미지가 빠르게 뜨는 이유 중 하나예요.'],
+      ['유효기간이 지났다면 변경 여부를 확인해요', '서버가 파일 버전을 나타내는 ETag를 내려줬다면, 브라우저는 If-None-Match 헤더로 이전 값을 보낼 수 있어요. 내용이 같으면 서버는 304 응답을 보내고, 브라우저는 저장된 본문을 써요. 달라졌다면 새 본문을 받아 교체합니다.'],
+      ['개발자 도구에서 확인하기', '네트워크 탭에서 같은 이미지나 CSS 파일을 두 번 불러오고 응답 헤더를 비교해 보세요. 캐시 비활성화 옵션이나 강력 새로고침은 일반 탐색과 다른 동작을 만들 수 있으니 함께 확인하면 좋아요.']
+    ]
+  },
+  {
+    id: 'empty-state', category: '제품', theme: 'product', graphic: '[ + ]',
+    title: '아무것도 없는 화면에도 할 일이 있다',
+    summary: '첫 방문과 검색 결과 없음에 각각 어울리는 안내를 살펴봅니다.',
+    sections: [
+      ['첫 방문이라면 시작점을 보여줘요', '메모 앱을 처음 열었을 때 비어 있는 목록 아래에 ‘새 메모 만들기’ 버튼을 놓으면 바로 시작할 수 있어요. 시작하는 데 필요한 정보가 있다면 ‘제목은 나중에 바꿀 수 있어요’처럼 그 순간의 망설임에 답해 주세요.'],
+      ['검색 결과가 비었다면 조건을 보여줘요', '‘결과가 없어요’와 함께 적용된 필터와 검색어를 보여주면 사용자가 무엇을 바꿀지 알 수 있어요. 필터를 초기화하는 버튼이 있으면, 이전 화면까지 돌아갈 필요 없이 결과를 다시 살펴볼 수 있습니다.'],
+      ['데이터를 가져오지 못했다면 다시 시도할 길을 줘요', '네트워크 오류로 목록을 불러오지 못한 상황에는 ‘잠시 후 다시 시도’가 맞아요. 사용자는 화면을 읽고 지금 무슨 일이 일어났고 다음에 무엇을 할 수 있는지 알아야 합니다.']
+    ]
+  },
+  {
+    id: 'passkeys', category: '보안', theme: 'security', graphic: '••• ↗',
+    title: '패스키로 로그인하면 무슨 일이 일어날까?',
+    summary: '지문이나 화면 잠금으로 시작되는 로그인 과정을 풀어 봅니다.',
+    sections: [
+      ['서비스와 기기가 열쇠 한 쌍을 나눠 가져요', '패스키를 등록하면 공개키와 개인키가 만들어져요. 서비스는 공개키를 보관하고, 개인키는 인증기나 패스키 관리자가 보호합니다. 로그인할 때 서비스는 매번 새 확인값을 보내고, 인증기는 개인키로 서명해 응답해요.'],
+      ['지문은 기기에서 본인을 확인하는 데 쓰여요', '기기에서 지문이나 화면 잠금 PIN을 확인한 뒤에야 로그인 요청에 서명할 수 있어요. 서비스가 받는 건 로그인 검증에 필요한 서명이고, 지문 정보는 기기에서 처리됩니다.'],
+      ['등록한 서비스에서만 쓸 수 있어요', '패스키는 등록 대상인 서비스의 도메인에 묶여 있어요. 겉모습이 비슷한 다른 사이트에서 그 패스키를 사용하는 일을 막는 데 도움이 됩니다. 여러 기기에서 어떻게 쓸 수 있는지는 선택한 패스키 관리자의 동기화 방식에 따라 달라져요.']
+    ]
+  },
+  {
+    id: 'ai-agents', category: 'AI', theme: 'ai', graphic: '→ ↺',
+    title: 'AI 에이전트는 어떻게 일을 끝낼까?',
+    summary: '답변 한 줄이 나오기까지, AI가 도구를 쓰고 결과를 확인하는 과정을 따라가 봅니다.',
+    sections: [
+      ['목표를 받아 다음 행동을 고릅니다', '“회의 메모에서 할 일을 뽑아 줘”라는 요청을 받았다고 해 볼게요. 메모가 첨부돼 있다면 먼저 내용을 읽고, 담당자와 마감일을 찾을 수 있어요. 메모가 없다면 어느 파일인지 물어보거나, 연결된 파일 검색 도구로 후보를 찾을 수 있죠.'],
+      ['도구의 결과가 다음 행동의 재료가 돼요', '파일 이름이 비슷한 문서 두 개가 검색됐다고 해 볼게요. 에이전트는 문서의 날짜를 확인해 후보를 좁힐 수 있어요. 결과가 여전히 모호하면 사용자에게 물을 수도 있습니다. 도구를 한 번 쓸 때마다 새 정보가 생기고, 그 정보로 다음 행동을 정합니다.'],
+      ['요청한 결과가 나왔는지 확인해요', '정리한 할 일을 원본과 대조해 빠진 항목이 있는지 살피고, 마감일이 없는 항목은 ‘미정’으로 표시할 수 있어요. “담당자별로 정리하고, 원문에 없는 마감일은 미정이라고 적어 줘”처럼 완료 조건을 구체적으로 말하면 결과를 확인하기 쉬워집니다.']
+    ]
+  }
+];
+
+const home = document.querySelector('#home');
+const story = document.querySelector('#story');
+const searchPanel = document.querySelector('#search-panel');
+const searchToggle = document.querySelector('.search-toggle');
+const query = document.querySelector('#query');
+const cards = document.querySelector('#cards');
+const filters = [...document.querySelectorAll('.filter')];
+let category = '';
+
+function element(tag, className, content) {
+  const node = document.createElement(tag);
+  node.className = className;
+  node.textContent = content;
+  return node;
+}
+
+function renderCards() {
+  const keyword = query.value.trim().toLowerCase();
+  const matches = articles.filter(article =>
+    (!category || category === article.category) &&
+    [article.title, article.category, article.summary, article.sections.flat().join(' ')]
+      .join(' ').toLowerCase().includes(keyword)
+  );
+  cards.replaceChildren(...matches.map(article => {
+    const link = element('a', 'card', '');
+    link.href = '#' + article.id;
+    const tile = element('div', 'tile ' + article.theme, article.graphic);
+    tile.setAttribute('aria-hidden', 'true');
+    const copy = element('div', 'card-copy', '');
+    copy.append(element('p', 'meta', article.category), element('h3', '', article.title), element('p', 'dek', article.summary));
+    link.append(tile, copy);
+    return link;
+  }));
+  document.querySelector('.empty').hidden = matches.length > 0;
+}
+
+function route(moveFocus = false) {
+  const article = articles.find(item => '#' + item.id === location.hash);
+  home.hidden = Boolean(article);
+  story.hidden = !article;
+  document.title = article ? article.title + ' — 테크마진' : '테크마진 — IT 매거진';
+  if (article) {
+    document.querySelector('#story-meta').textContent = article.category;
+    const title = document.querySelector('#story-title');
+    title.textContent = article.title;
+    document.querySelector('#story-dek').textContent = article.summary;
+    document.querySelector('#story-body').replaceChildren(...article.sections.flatMap(([heading, paragraph]) =>
+      [element('h2', '', heading), element('p', '', paragraph)]
+    ));
+    if (moveFocus) title.focus({preventScroll: true});
+  }
+  if (moveFocus) window.scrollTo(0, 0);
+}
+
+filters.forEach(button => button.addEventListener('click', () => {
+  category = button.dataset.category;
+  filters.forEach(filter => filter.setAttribute('aria-pressed', String(filter === button)));
+  renderCards();
+}));
+function showSearch(open) {
+  searchPanel.hidden = !open;
+  searchToggle.setAttribute('aria-expanded', String(open));
+  if (open) query.focus();
+  else {
+    query.value = '';
+    renderCards();
+    searchToggle.focus();
+  }
+}
+searchToggle.addEventListener('click', () => {
+  const open = searchPanel.hidden;
+  if (open && home.hidden) location.hash = 'home';
+  showSearch(open);
+});
+searchPanel.addEventListener('submit', event => {
+  event.preventDefault();
+  document.querySelector('.listing').scrollIntoView();
+});
+searchPanel.addEventListener('keydown', event => {
+  if (event.key === 'Escape') showSearch(false);
+});
+query.addEventListener('input', renderCards);
+window.addEventListener('hashchange', () => route(true));
+renderCards();
+route();
+</script>
+</body>
+</html>
+
